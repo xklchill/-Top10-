@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c23a2e">
+  <title>今热 · 每日热榜</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="mast">
+    <div class="brand">
+      <span class="seal" aria-hidden="true">热</span>
+      <div>
+        <p class="kicker">每日热榜</p>
+        <h1>今热</h1>
+      </div>
+    </div>
+    <p class="dek">每次打开都会清掉上一轮结果，只抓你勾选来源此刻的前十。</p>
+    <div class="mast-row">
+      <p class="when" id="when"></p>
+      <div class="actions">
+        <p class="sel-count" id="selCount"></p>
+        <button type="button" id="crawl" class="crawl">重新爬取</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="sources" aria-label="来源">
+    <div class="sources-bar">
+      <h2>来源</h2>
+      <div class="text-actions">
+        <button type="button" id="selectAll">全选</button>
+        <button type="button" id="selectNone">全不选</button>
+      </div>
+    </div>
+    <div id="chips" class="chips"></div>
+    <p id="dirty" class="dirty" hidden></p>
+  </section>
+
+  <main id="results"></main>
+  <p id="status" class="sr" aria-live="polite"></p>
+
+  <footer class="foot">
+    <p>各站公开接口，单次请求、十二秒超时。失败的来源单独标出。抓取结果不写入浏览器，刷新即弃；勾选会留在这台设备上。</p>
+  </footer>
+
+  <div id="overlay" class="overlay" hidden></div>
+  <aside id="panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle" aria-hidden="true" tabindex="-1" hidden></aside>
+
+  <noscript>
+    <p class="noscript">需要开启 JavaScript。这是运行在你电脑上的小工具，页面会向本机服务要热榜。</p>
+  </noscript>
+  <script src="/static/app.js"></script>
+</body>
+</html>
